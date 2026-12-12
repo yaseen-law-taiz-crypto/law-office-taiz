@@ -42,7 +42,6 @@
       line-height: 1.6;
     }
 
-    /* Header */
     .app-header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #fff;
@@ -107,7 +106,6 @@
       white-space: nowrap;
     }
 
-    /* Container */
     .container {
       max-width: 720px;
       margin: 0 auto;
@@ -128,7 +126,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cards & Buttons */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -247,7 +244,6 @@
       border-radius: 8px;
     }
 
-    /* Form Controls */
     .form-group {
       margin-bottom: 14px;
     }
@@ -318,7 +314,6 @@
       font-weight: 700;
     }
 
-    /* List Items */
     .sheet-list {
       list-style: none;
     }
@@ -368,7 +363,6 @@
       align-items: center;
     }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
@@ -425,13 +419,12 @@
           <p>نظام الإدارة الرقمي الشامل • تعز - الجمهورية اليمنية</p>
         </div>
       </div>
-      <button class="session-pill" id="sessionPill" onclick="handleSessionPillClick()">دخول / حساب</button>
+      <button type="button" class="session-pill" id="sessionPill" onclick="handleSessionPillClick()">دخول / حساب</button>
     </div>
   </header>
 
   <main class="container">
 
-    <!-- 1. الرئيسية -->
     <section id="tab-home" class="tab-section active">
       <div class="grid-2">
         <div class="quick-tile" onclick="openConfiguredLink('formUrl', 'رابط نموذج الإدخال السريع')">
@@ -459,12 +452,12 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">⚡ الإدخال الميداني السريع</div>
-          <span class="badge" id="dbStatusBadge">متصل بالجدول</span>
+          <span class="badge" id="dbStatusBadge">متصل بالنظام</span>
         </div>
         <p class="card-desc">
           استخدم نموذج الإدخال السريع لتسجيل موكل جديد، قضية جديدة، قرار جلسة، أو دفعة مالية/مصروفات من المحكمة مباشرة؛ لتصل فوراً إلى ورقة <strong>«ردود النموذج 1»</strong> أو تُحفظ في قاعدة بيانات النظام.
         </p>
-        <button class="btn btn-gold" onclick="openConfiguredLink('formUrl', 'رابط نموذج الإدخال السريع')">
+        <button type="button" class="btn btn-gold" onclick="openConfiguredLink('formUrl', 'رابط نموذج الإدخال السريع')">
           فتح نموذج الإدخال
         </button>
       </div>
@@ -484,7 +477,6 @@
       </div>
     </section>
 
-    <!-- 2. السجلات والجداول -->
     <section id="tab-sheets" class="tab-section">
       <div class="card">
         <div class="card-header">
@@ -493,7 +485,7 @@
         <p class="card-desc">
           يفتح هذا الزر ملف Google Sheets الرئيسي الذي يضم لوحة التحكم، الموكلين، القضايا، الجلسات، الحسابات، وورقة ردود النموذج.
         </p>
-        <button class="btn btn-primary" onclick="openConfiguredLink('sheetUrl', 'رابط جدول إدارة المكتب')">
+        <button type="button" class="btn btn-primary" onclick="openConfiguredLink('sheetUrl', 'رابط جدول إدارة المكتب')">
           فتح جدول إدارة المكتب (Google Sheets)
         </button>
       </div>
@@ -536,7 +528,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">🔄 القيود المسجلة في قاعدة البيانات وآلية الترحيل</div>
-          <button class="btn btn-outline btn-sm" style="margin-top:0;" onclick="loadEntries()">تحديث</button>
+          <button type="button" class="btn btn-outline btn-sm" style="margin-top:0;" onclick="loadEntries()">تحديث</button>
         </div>
         <p class="card-desc">
           عند إرسال أي قيد عبر نموذج الجوال، يُحفظ تلقائياً مع الطابع الزمني في تبويب <strong>«ردود النموذج 1»</strong> داخل الجدول، ومنه يمكنك فرزها وترحيلها إلى أوراق <strong>الموكلين</strong> أو <strong>القضايا</strong> أو <strong>الحسابات والأتعاب</strong>.
@@ -547,7 +539,6 @@
       </div>
     </section>
 
-    <!-- 3. النماذج القانونية -->
     <section id="tab-docs" class="tab-section">
       <div class="card">
         <div class="card-header">
@@ -560,13 +551,12 @@
           <li><span>• النموذج الأول: غلاف ملف قضية / معاملة قانونية</span></li>
           <li><span>• النموذج الثاني: عقد اتفاق أتعاب محاماة وتوكيل</span></li>
         </ul>
-        <button class="btn btn-primary" onclick="openConfiguredLink('docsUrl', 'رابط النماذج والعقود')">
+        <button type="button" class="btn btn-primary" onclick="openConfiguredLink('docsUrl', 'رابط النماذج والعقود')">
           فتح ملف النماذج القانونية (Google Docs)
         </button>
       </div>
     </section>
 
-    <!-- 4. الإعدادات والحساب -->
     <section id="tab-settings" class="tab-section">
       <div class="card" id="authCard">
         <div class="card-header">
@@ -633,10 +623,10 @@
           <input type="url" class="url-input" id="docsUrl" placeholder="https://docs.google.com/document/d/..." />
         </div>
 
-        <button class="btn btn-gold" onclick="saveSettings()">
+        <button type="button" class="btn btn-gold" onclick="saveSettings()">
           حفظ الروابط وتحديث الواجهة
         </button>
-        <button class="btn btn-outline" onclick="openConfiguredLink('formUrl', 'رابط نموذج الإدخال السريع')">
+        <button type="button" class="btn btn-outline" onclick="openConfiguredLink('formUrl', 'رابط نموذج الإدخال السريع')">
           فتح نموذج الإدخال
         </button>
       </div>
@@ -644,21 +634,20 @@
 
   </main>
 
-  <!-- شريط التنقل السفلي -->
   <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-home" onclick="switchTab('home')">
+    <button type="button" class="nav-btn active" id="nav-home" onclick="switchTab('home')">
       <span class="nav-icon">🏠</span>
       <span>الرئيسية</span>
     </button>
-    <button class="nav-btn" id="nav-sheets" onclick="switchTab('sheets')">
+    <button type="button" class="nav-btn" id="nav-sheets" onclick="switchTab('sheets')">
       <span class="nav-icon">📊</span>
       <span>السجلات</span>
     </button>
-    <button class="nav-btn" id="nav-docs" onclick="switchTab('docs')">
+    <button type="button" class="nav-btn" id="nav-docs" onclick="switchTab('docs')">
       <span class="nav-icon">📄</span>
       <span>النماذج</span>
     </button>
-    <button class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
+    <button type="button" class="nav-btn" id="nav-settings" onclick="switchTab('settings')">
       <span class="nav-icon">⚙️</span>
       <span>الإعدادات</span>
     </button>
@@ -666,345 +655,378 @@
 
   <script>
     const STORAGE_KEY = 'yasin_law_office_links_v1';
-    const DEFAULT_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1E6Yg6H4c4pst_Vbwsoc1ilmDIZI1lWBSGh5aFVU06UM/edit';
+    const TOKEN_KEY = 'yasin_law_office_token_v1';
 
-    const DEFAULT_LINKS = {
+    let currentUser = null;
+    let currentLinks = {
       formUrl: '',
-      sheetUrl: DEFAULT_SHEET_URL,
+      sheetUrl: '',
       docsUrl: ''
     };
 
-    let currentUser = null;
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text == null ? '' : String(text);
-      return div.innerHTML;
+    function getAuthHeaders() {
+      const headers = { 'Content-Type': 'application/json' };
+      const token = localStorage.getItem(TOKEN_KEY);
+      if (token) {
+        headers['Authorization'] = 'Bearer ' + token;
+      }
+      return headers;
     }
 
     function showBanner(id, message) {
       const el = document.getElementById(id);
       if (!el) return;
-      el.textContent = message;
+      if (message) el.textContent = message;
       el.style.display = 'block';
-      setTimeout(() => { el.style.display = 'none'; }, 4000);
+      setTimeout(() => {
+        el.style.display = 'none';
+      }, 4500);
     }
 
-    function getLocalLinks() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return { ...DEFAULT_LINKS, ...(saved || {}) };
-      } catch (e) {
-        return { ...DEFAULT_LINKS };
-      }
+    function hideBanner(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
     }
 
-    function setLocalLinks(links) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
-    }
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach((sec) => sec.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach((btn) => btn.classList.remove('active'));
 
-    function applyLinksToInputs(links) {
-      document.getElementById('formUrl').value = links.formUrl || '';
-      document.getElementById('sheetUrl').value = links.sheetUrl || DEFAULT_SHEET_URL;
-      document.getElementById('docsUrl').value = links.docsUrl || '';
-    }
-
-    async function apiRequest(url, options = {}) {
-      const res = await fetch(url, {
-        credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(options.headers || {})
-        },
-        ...options
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error || 'حدث خطأ أثناء الاتصال بالخادم.');
-      }
-      return data;
-    }
-
-    function updateAuthUI() {
-      const pill = document.getElementById('sessionPill');
-      const roleBadge = document.getElementById('userRoleBadge');
-      const authFormsBox = document.getElementById('authFormsBox');
-      const loggedInBox = document.getElementById('loggedInBox');
-      const authSummary = document.getElementById('authSummaryText');
-      const loggedDetails = document.getElementById('loggedInDetails');
-
-      if (currentUser) {
-        pill.textContent = currentUser.full_name;
-        roleBadge.textContent = currentUser.role === 'admin' ? 'مدير النظام' : 'عضو مكتب';
-        authSummary.textContent = 'أنت مسجل الدخول حالياً وتتم مزامنة إعداداتك وقيودك مع قاعدة البيانات.';
-        loggedDetails.textContent = 'المستخدم: ' + currentUser.full_name + ' (' + currentUser.email + ')';
-        authFormsBox.style.display = 'none';
-        loggedInBox.style.display = 'block';
-      } else {
-        pill.textContent = 'دخول / حساب';
-        roleBadge.textContent = 'غير مسجل';
-        authSummary.textContent = 'سجّل الدخول أو أنشئ حساباً لحفظ روابط المكتب والقيود في قاعدة البيانات بشكل آمن.';
-        authFormsBox.style.display = 'block';
-        loggedInBox.style.display = 'none';
-      }
+      const targetSec = document.getElementById('tab-' + tabName);
+      const targetBtn = document.getElementById('nav-' + tabName);
+      if (targetSec) targetSec.classList.add('active');
+      if (targetBtn) targetBtn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function handleSessionPillClick() {
       switchTab('settings');
-      document.getElementById('authCard').scrollIntoView({ behavior: 'smooth' });
     }
 
-    async function registerUser() {
+    function loadLocalLinks() {
       try {
-        const full_name = document.getElementById('authName').value.trim();
-        const email = document.getElementById('authEmail').value.trim();
-        const password = document.getElementById('authPassword').value;
-
-        const data = await apiRequest('/api/auth/register', {
-          method: 'POST',
-          body: JSON.stringify({ full_name, email, password })
-        });
-        currentUser = data.user;
-        updateAuthUI();
-        showBanner('authStatus', 'تم إنشاء الحساب وتسجيل الدخول بنجاح.');
-        await syncSettingsFromServer();
-        await loadEntries();
-      } catch (err) {
-        showBanner('authError', err.message);
-      }
-    }
-
-    async function loginUser() {
-      try {
-        const email = document.getElementById('authEmail').value.trim();
-        const password = document.getElementById('authPassword').value;
-
-        const data = await apiRequest('/api/auth/login', {
-          method: 'POST',
-          body: JSON.stringify({ email, password })
-        });
-        currentUser = data.user;
-        updateAuthUI();
-        showBanner('authStatus', 'تم تسجيل الدخول بنجاح.');
-        await syncSettingsFromServer();
-        await loadEntries();
-      } catch (err) {
-        showBanner('authError', err.message);
-      }
-    }
-
-    async function logoutUser() {
-      try {
-        await apiRequest('/api/auth/logout', { method: 'POST' });
-        currentUser = null;
-        updateAuthUI();
-        document.getElementById('entriesContainer').innerHTML = '<p class="card-desc">سجّل الدخول لعرض القيود المحفوظة من قاعدة البيانات.</p>';
-        showBanner('authStatus', 'تم تسجيل الخروج بنجاح.');
-      } catch (err) {
-        showBanner('authError', err.message);
-      }
-    }
-
-    async function syncSettingsFromServer() {
-      try {
-        const data = await apiRequest('/api/office/settings');
-        if (data.settings) {
-          const mapped = {
-            formUrl: data.settings.form_url || '',
-            sheetUrl: data.settings.sheet_url || DEFAULT_SHEET_URL,
-            docsUrl: data.settings.docs_url || ''
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          currentLinks = {
+            formUrl: parsed.formUrl || '',
+            sheetUrl: parsed.sheetUrl || '',
+            docsUrl: parsed.docsUrl || ''
           };
-          setLocalLinks(mapped);
-          applyLinksToInputs(mapped);
         }
-      } catch (err) {
-        applyLinksToInputs(getLocalLinks());
-      }
+      } catch (e) {}
+      applyLinksToInputs();
     }
 
-    async function saveSettings() {
-      const links = {
-        formUrl: document.getElementById('formUrl').value.trim(),
-        sheetUrl: document.getElementById('sheetUrl').value.trim() || DEFAULT_SHEET_URL,
-        docsUrl: document.getElementById('docsUrl').value.trim()
-      };
-      setLocalLinks(links);
-
-      if (currentUser) {
-        try {
-          await apiRequest('/api/office/settings', {
-            method: 'PUT',
-            body: JSON.stringify({
-              form_url: links.formUrl,
-              sheet_url: links.sheetUrl,
-              docs_url: links.docsUrl
-            })
-          });
-          showBanner('saveStatus', 'تم حفظ روابط ملفات المكتب في قاعدة البيانات وعلى جهازك بنجاح.');
-          return;
-        } catch (err) {
-          showBanner('saveError', err.message);
-          return;
-        }
-      }
-      showBanner('saveStatus', 'تم حفظ الروابط على جهازك بنجاح (سجّل الدخول لمزامنتها في قاعدة البيانات).');
+    function applyLinksToInputs() {
+      const formEl = document.getElementById('formUrl');
+      const sheetEl = document.getElementById('sheetUrl');
+      const docsEl = document.getElementById('docsUrl');
+      if (formEl) formEl.value = currentLinks.formUrl || '';
+      if (sheetEl) sheetEl.value = currentLinks.sheetUrl || '';
+      if (docsEl) docsEl.value = currentLinks.docsUrl || '';
     }
 
     function openConfiguredLink(key, label) {
-      const links = getLocalLinks();
-      const url = links[key];
+      const url = (currentLinks[key] || '').trim();
       if (!url) {
-        alert('يرجى إضافة ' + label + ' في تبويب الإعدادات أولاً.');
         switchTab('settings');
+        showBanner('saveError', 'يرجى إدخال وحفظ ' + label + ' أولاً في خانات الإعدادات أدناه.');
         return;
       }
       window.open(url, '_blank', 'noopener,noreferrer');
     }
 
-    async function submitQuickEntry(event) {
-      event.preventDefault();
-      if (!currentUser) {
-        showBanner('entryError', 'يرجى تسجيل الدخول من تبويب الإعدادات أولاً لحفظ القيود في قاعدة البيانات.');
-        switchTab('settings');
+    function updateAuthUI() {
+      const pill = document.getElementById('sessionPill');
+      const roleBadge = document.getElementById('userRoleBadge');
+      const formsBox = document.getElementById('authFormsBox');
+      const loggedBox = document.getElementById('loggedInBox');
+      const details = document.getElementById('loggedInDetails');
+
+      if (currentUser) {
+        pill.textContent = currentUser.fullName || currentUser.email;
+        roleBadge.textContent = currentUser.role === 'admin' ? 'مدير المكتب' : 'مستخدم';
+        formsBox.style.display = 'none';
+        loggedBox.style.display = 'block';
+        details.textContent = 'مسجل الدخول باسم: ' + (currentUser.fullName || '') + ' (' + currentUser.email + ')';
+      } else {
+        pill.textContent = 'دخول / حساب';
+        roleBadge.textContent = 'غير مسجل';
+        formsBox.style.display = 'block';
+        loggedBox.style.display = 'none';
+      }
+    }
+
+    async function checkHealth() {
+      const badge = document.getElementById('dbStatusBadge');
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        if (badge) {
+          badge.textContent = data.database === 'connected' ? 'متصل بقاعدة البيانات' : 'وضع محلي';
+        }
+      } catch (e) {
+        if (badge) badge.textContent = 'وضع محلي';
+      }
+    }
+
+    async function fetchCurrentUser() {
+      try {
+        const res = await fetch('/api/auth/me', {
+          headers: getAuthHeaders(),
+          credentials: 'include'
+        });
+        if (!res.ok) {
+          currentUser = null;
+          updateAuthUI();
+          return;
+        }
+        const data = await res.json();
+        currentUser = data.user || null;
+        updateAuthUI();
+        if (currentUser) {
+          await loadServerSettings();
+          await loadEntries();
+        }
+      } catch (e) {
+        currentUser = null;
+        updateAuthUI();
+      }
+    }
+
+    async function registerUser() {
+      hideBanner('authError');
+      hideBanner('authStatus');
+      const fullName = document.getElementById('authName').value.trim();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+
+      if (!fullName || !email || !password) {
+        showBanner('authError', 'يرجى تعبئة الاسم الكامل والبريد الإلكتروني وكلمة المرور.');
         return;
       }
 
       try {
-        const file_code = document.getElementById('entryFileCode').value.trim();
-        const entry_type = document.getElementById('entryType').value;
-        const amountVal = document.getElementById('entryAmount').value.trim();
-        const details = document.getElementById('entryDetails').value.trim();
-
-        await apiRequest('/api/office/entries', {
+        const res = await fetch('/api/auth/register', {
           method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ fullName, email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner('authError', data.error || 'تعذر إنشاء الحساب.');
+          return;
+        }
+        if (data.token) localStorage.setItem(TOKEN_KEY, data.token);
+        currentUser = data.user;
+        updateAuthUI();
+        showBanner('authStatus', 'تم إنشاء الحساب وتسجيل الدخول بنجاح.');
+        await loadServerSettings();
+        await loadEntries();
+      } catch (e) {
+        showBanner('authError', 'حدث خطأ في الاتصال بالخادم.');
+      }
+    }
+
+    async function loginUser() {
+      hideBanner('authError');
+      hideBanner('authStatus');
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+
+      if (!email || !password) {
+        showBanner('authError', 'يرجى إدخال البريد الإلكتروني وكلمة المرور.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner('authError', data.error || 'بيانات الدخول غير صحيحة.');
+          return;
+        }
+        if (data.token) localStorage.setItem(TOKEN_KEY, data.token);
+        currentUser = data.user;
+        updateAuthUI();
+        showBanner('authStatus', 'تم تسجيل الدخول بنجاح.');
+        await loadServerSettings();
+        await loadEntries();
+      } catch (e) {
+        showBanner('authError', 'حدث خطأ في الاتصال بالخادم.');
+      }
+    }
+
+    async function logoutUser() {
+      try {
+        await fetch('/api/auth/logout', {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          credentials: 'include'
+        });
+      } catch (e) {}
+      localStorage.removeItem(TOKEN_KEY);
+      currentUser = null;
+      updateAuthUI();
+      showBanner('authStatus', 'تم تسجيل الخروج.');
+    }
+
+    async function loadServerSettings() {
+      try {
+        const res = await fetch('/api/office/settings', {
+          headers: getAuthHeaders(),
+          credentials: 'include'
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.settings) {
+          currentLinks = {
+            formUrl: data.settings.formUrl || currentLinks.formUrl,
+            sheetUrl: data.settings.sheetUrl || currentLinks.sheetUrl,
+            docsUrl: data.settings.docsUrl || currentLinks.docsUrl
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(currentLinks));
+          applyLinksToInputs();
+        }
+      } catch (e) {}
+    }
+
+    async function saveSettings() {
+      hideBanner('saveError');
+      hideBanner('saveStatus');
+      const formUrl = document.getElementById('formUrl').value.trim();
+      const sheetUrl = document.getElementById('sheetUrl').value.trim();
+      const docsUrl = document.getElementById('docsUrl').value.trim();
+
+      currentLinks = { formUrl, sheetUrl, docsUrl };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(currentLinks));
+
+      if (!currentUser) {
+        showBanner('saveStatus', 'تم حفظ الروابط في ذاكرة الجهاز. سجّل الدخول لمزامنتها في قاعدة البيانات.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/office/settings', {
+          method: 'PUT',
+          headers: getAuthHeaders(),
+          credentials: 'include',
+          body: JSON.stringify(currentLinks)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner('saveError', data.error || 'تعذر حفظ الروابط في قاعدة البيانات.');
+          return;
+        }
+        showBanner('saveStatus', 'تم حفظ روابط ملفات المكتب في قاعدة البيانات وعلى جهازك بنجاح.');
+      } catch (e) {
+        showBanner('saveStatus', 'تم الحفظ محلياً؛ تعذرت المزامنة اللحظية مع الخادم.');
+      }
+    }
+
+    async function submitQuickEntry(event) {
+      event.preventDefault();
+      hideBanner('entryError');
+      hideBanner('entryStatus');
+
+      if (!currentUser) {
+        showBanner('entryError', 'يرجى تسجيل الدخول من تبويب الإعدادات أولاً لحفظ القيود.');
+        return;
+      }
+
+      const fileCode = document.getElementById('entryFileCode').value.trim();
+      const entryType = document.getElementById('entryType').value;
+      const amountRaw = document.getElementById('entryAmount').value;
+      const details = document.getElementById('entryDetails').value.trim();
+
+      try {
+        const res = await fetch('/api/office/entries', {
+          method: 'POST',
+          headers: getAuthHeaders(),
+          credentials: 'include',
           body: JSON.stringify({
-            file_code,
-            entry_type,
-            amount: amountVal === '' ? null : Number(amountVal),
+            fileCode,
+            entryType,
+            amount: amountRaw ? Number(amountRaw) : null,
             details
           })
         });
-
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner('entryError', data.error || 'تعذر حفظ القيد.');
+          return;
+        }
         document.getElementById('quickEntryForm').reset();
-        showBanner('entryStatus', 'تم تسجيل القيد في قاعدة البيانات بنجاح.');
+        showBanner('entryStatus', 'تم حفظ القيد في قاعدة البيانات بنجاح.');
         await loadEntries();
-      } catch (err) {
-        showBanner('entryError', err.message);
+      } catch (e) {
+        showBanner('entryError', 'حدث خطأ أثناء الاتصال بالخادم.');
       }
     }
 
     async function loadEntries() {
       const container = document.getElementById('entriesContainer');
+      if (!container) return;
+
       if (!currentUser) {
         container.innerHTML = '<p class="card-desc">سجّل الدخول لعرض القيود المحفوظة من قاعدة البيانات.</p>';
         return;
       }
+
       try {
-        const data = await apiRequest('/api/office/entries');
-        const entries = data.entries || [];
-        if (entries.length === 0) {
-          container.innerHTML = '<p class="card-desc">لا توجد قيود محفوظة في قاعدة البيانات بعد.</p>';
+        const res = await fetch('/api/office/entries', {
+          headers: getAuthHeaders(),
+          credentials: 'include'
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          container.innerHTML = '<p class="card-desc">تعذر تحميل القيود حالياً.</p>';
           return;
         }
-        container.innerHTML = entries.map((item) => {
-          const dateStr = new Date(item.created_at).toLocaleString('ar-YE');
-          const amtText = item.amount != null ? ' • المبلغ: ' + escapeHtml(item.amount) : '';
-          return `
-            <div class="entry-card">
-              <div class="entry-top">
-                <span class="entry-code">${escapeHtml(item.file_code)}</span>
-                <span class="badge">${escapeHtml(item.entry_type)}</span>
-              </div>
-              <div style="font-size:13px;">${escapeHtml(item.details || 'بدون بيان إضافي')}${amtText}</div>
-              <div class="entry-meta">
-                <span>${escapeHtml(dateStr)}</span>
-                <button type="button" class="btn btn-outline btn-sm" style="margin-top:0;color:#dc2626;border-color:#dc2626;" onclick="deleteEntry(${Number(item.id)})">حذف</button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        container.innerHTML = '<p class="card-desc" style="color:#dc2626;">' + escapeHtml(err.message) + '</p>';
-      }
-    }
-
-    async function deleteEntry(id) {
-      try {
-        await apiRequest('/api/office/entries/' + id, { method: 'DELETE' });
-        await loadEntries();
-      } catch (err) {
-        showBanner('entryError', err.message);
-      }
-    }
-
-    async function loadStructure() {
-      try {
-        const data = await apiRequest('/api/office/structure');
-        if (Array.isArray(data.items) && data.items.length > 0) {
-          const listEl = document.getElementById('structureList');
-          listEl.innerHTML = data.items.map((it) => (
-            `<li><span>${escapeHtml(it.title)}</span><span class="badge">${escapeHtml(it.badge)}</span></li>`
-          )).join('');
+        const entries = data.entries || [];
+        if (entries.length === 0) {
+          container.innerHTML = '<p class="card-desc">لا توجد قيود مسجلة بعد.</p>';
+          return;
         }
+        container.innerHTML = entries.map((item) => `
+          <div class="entry-card">
+            <div class="entry-top">
+              <span class="entry-code">${escapeHtml(item.file_code || item.fileCode || '')}</span>
+              <span class="badge">${escapeHtml(item.entry_type || item.entryType || '')}</span>
+            </div>
+            <div style="font-size:13px;">${escapeHtml(item.details || 'بدون تفاصيل إضافية')}</div>
+            <div class="entry-meta">
+              <span>${item.amount != null ? 'المبلغ: ' + item.amount : ''}</span>
+              <span>${item.created_at ? new Date(item.created_at).toLocaleString('ar-YE') : ''}</span>
+            </div>
+          </div>
+        `).join('');
       } catch (e) {
-        // Keep initial rendered items
+        container.innerHTML = '<p class="card-desc">حدث خطأ أثناء جلب السجلات.</p>';
       }
     }
 
-    async function checkHealth() {
-      try {
-        const data = await apiRequest('/api/health');
-        const badge = document.getElementById('dbStatusBadge');
-        badge.textContent = data.database === 'connected' ? 'متصل بقاعدة البيانات' : 'جاهز للربط';
-      } catch (e) {
-        // Ignore if offline
-      }
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      document.getElementById('nav-' + tabName).classList.add('active');
-      if (tabName === 'sheets') {
-        loadEntries();
-      }
-    }
-
-    (function setupManifest() {
-      const manifest = {
-        name: 'نظام إدارة مكتب المحامي ياسين مهيوب الحميري',
-        short_name: 'مكتب المحامي ياسين',
-        start_url: '.',
-        display: 'standalone',
-        background_color: '#0f172a',
-        theme_color: '#0f172a',
-        dir: 'rtl',
-        lang: 'ar'
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      const manifestURL = URL.createObjectURL(blob);
-      const link = document.createElement('link');
-      link.rel = 'manifest';
-      link.href = manifestURL;
-      document.head.appendChild(link);
-    })();
-
-    (async function bootstrap() {
-      applyLinksToInputs(getLocalLinks());
+    window.addEventListener('DOMContentLoaded', async () => {
+      loadLocalLinks();
       await checkHealth();
-      await loadStructure();
-      try {
-        const meData = await apiRequest('/api/auth/me');
-        currentUser = meData.user;
-        updateAuthUI();
-        await syncSettingsFromServer();
-        await loadEntries();
-      } catch (e) {
-        currentUser = null;
-        updateAuthUI();
-      }
-    })();
+      await fetchCurrentUser();
+    });
   </script>
 </body>
 </html>
